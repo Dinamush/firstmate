@@ -1,0 +1,67 @@
+## 1a BEFORE fix (base 865424be), empty override
+$ env FM_HOME=<lab>/home-base FM_STATE_OVERRIDE= <lab>/base/bin/fm-check-register.sh mycheck
+registered: state/mycheck.check.sh
+  exit=0
+  state: keep.check.sh mycheck.check-trust mycheck.check.sh 
+$ env FM_HOME=<lab>/home-base FM_STATE_OVERRIDE= <lab>/base/bin/fm-check-unregister.sh mycheck
+error: state directory is unavailable
+  exit=1
+  state: keep.check.sh mycheck.check-trust mycheck.check.sh 
+## 1b AFTER fix (target), empty override
+$ env FM_HOME=<lab>/home-empty FM_STATE_OVERRIDE= <worktree>/bin/fm-check-register.sh mycheck
+registered: state/mycheck.check.sh
+  exit=0
+  state: keep.check.sh mycheck.check-trust mycheck.check.sh 
+$ env FM_HOME=<lab>/home-empty FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh mycheck
+unregistered: state/mycheck.check.sh
+  exit=0
+  state: keep.check.sh 
+## 2 unset override
+$ env -u FM_STATE_OVERRIDE FM_HOME=<lab>/home-unset <worktree>/bin/fm-check-register.sh mycheck
+registered: state/mycheck.check.sh
+  exit=0
+$ env -u FM_STATE_OVERRIDE FM_HOME=<lab>/home-unset <worktree>/bin/fm-check-unregister.sh mycheck
+unregistered: state/mycheck.check.sh
+  exit=0
+  state: keep.check.sh 
+## 3 non-empty override is honoured, home state untouched
+$ env FM_HOME=<lab>/home-home3 FM_STATE_OVERRIDE=<lab>/home-other/state <worktree>/bin/fm-check-register.sh mycheck
+registered: state/mycheck.check.sh
+  exit=0
+$ env FM_HOME=<lab>/home-home3 FM_STATE_OVERRIDE=<lab>/home-other/state <worktree>/bin/fm-check-unregister.sh mycheck
+unregistered: state/mycheck.check.sh
+  exit=0
+ override:
+  state: keep.check.sh 
+ home:
+  state: keep.check.sh mycheck.check.sh 
+## 4 adversarial, empty override: bad ids, missing/symlinked home state, symlinked check
+$ env FM_HOME=<lab>/home-adv FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh 
+error: invalid custom check unregistration
+  exit=2
+$ env FM_HOME=<lab>/home-adv FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh ../canary
+error: invalid custom check unregistration
+  exit=2
+$ env FM_HOME=<lab>/home-adv FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh /
+error: invalid custom check unregistration
+  exit=2
+$ env FM_HOME=<lab>/home-adv FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh *
+error: invalid custom check unregistration
+  exit=2
+  state: keep.check.sh mycheck.check.sh 
+  state: canary.check.sh state 
+$ env FM_HOME=<lab>/home-adv FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh link
+error: custom check is unsafe to remove
+  exit=1
+  state: keep.check.sh link.check.sh mycheck.check.sh 
+$ env FM_HOME=<lab>/nostate FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh mycheck
+error: state directory is unavailable
+  exit=1
+$ env FM_HOME=<lab>/symhome FM_STATE_OVERRIDE= <worktree>/bin/fm-check-unregister.sh mycheck
+error: state directory is unavailable
+  exit=1
+  state: keep.check.sh link.check.sh mycheck.check.sh 
+$ env FM_HOME=<lab>/home-adv FM_STATE_OVERRIDE=<lab>/missing <worktree>/bin/fm-check-unregister.sh mycheck
+error: state directory is unavailable
+  exit=1
+  state: keep.check.sh link.check.sh mycheck.check.sh 
