@@ -1,0 +1,22 @@
+## 2. human half-typed draft, stale native 'working', recorded idle: fix must NOT submit it
+  [native=busy recorded=state=idle composer=pending]
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /tmp/fm-lab.UXJt8V/state/t1.inbox/003.msg and the watcher will re-ring
+  [native=busy recorded=state=idle composer=pending]
+  ./003.msg
+  ./handled/001.msg
+  ./handled/002.msg
+last $0.01 · ⌀ $0.01                  656 out · 2 turns                     ⌀ 4s / turn
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ please delete half of
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_P…
+  ⏵⏵ bypass permissions on (shift+tab to cycle)
+   draft plus doorbell in the same composer: also must NOT be submitted
+  ring rc=1 (1=skipped)
+  [native=busy recorded=state=idle composer=pending]
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ please delete half of : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering
+  inbox, read and act on each in numeric order, then mv each into its handled/.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_P…
+  ⏵⏵ bypass permissions on (shift+tab to cycle)

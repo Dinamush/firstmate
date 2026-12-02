@@ -1,0 +1,63 @@
+### Claude 2.1.334 (Claude Code), herdr 0.9.1, lab fm-lab-doorbell-21730-30333
+## 1. stuck doorbell typed without Enter in idle Claude; Herdr natively stuck on 'working'
+  [native=busy recorded=state=idle composer=pending]
+## 1a. BASE 865424be: fm-send t1 'Create file one.txt ...'
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.UXJt8V
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+●  WATCHER DOWN - SUPERVISION IS OFF
+●  1 task(s) in flight, but no watcher has a fresh beacon (last beat: never, grace 300s).
+●  Trust the emitted supervision protocol for this harness; do not use shell & for watcher repair.
+●  This is a supervision warning only; the requested message WILL still be sent.
+●  watcher supervision needs Stop-owned automatic recovery; inspect the hook registration and startup status before ending the turn.
+●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+fm-send: doorbell skipped (composer visibly holds pending text); the steer is durably recorded at /tmp/fm-lab.UXJt8V/state/t1.inbox/001.msg and the watcher will re-ring
+  rc=0
+  [native=busy recorded=state=idle composer=pending]
+  ./001.msg
+✻ Cogitated for 1s · done 10:55 AM
+off lite [ full ] ultra                                                            Copy Review Audit Board Compact [-]
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+cost                                  tokens                                agent time
+$0.01                                 46.1k                                 1s
+last $0.01 · ⌀ $0.01                  6 out · 1 turn                        ⌀ 1s / turn
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on
+  each in numeric order, then mv each into its handled/.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_P…
+  ⏵⏵ bypass permissions on (shift+tab to cycle)
+## 1b. HEAD 3723b32c: fm-send t1 'Create file two.txt ...'
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.UXJt8V
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+  rc=0
+  [native=busy recorded=state=idle composer=empty]
+  ./handled/001.msg
+  ./handled/002.msg
+one.txt
+two.txt
+ ▐▛███▛█   Claude Code v2.1.334
+▝▜██████▀  Haiku 5.5 · Claude Ultra
+ ▝▝   ▝▝   /tmp/fm-lab.UXJt8V/work
+❯ You are a worker. When a line tells you a Firstmate instruction is waiting, run the steps in it with the shell and
+  follow the messages. For now reply only: ready.
+● Ready.
+✻ Cogitated for 1s · done 10:55 AM
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each
+  in numeric order, then mv each into its handled/.
+  Listed 1 directory, ran 2 shell commands
+● Both inbox messages are done.
+  - 001.msg: created one.txt containing ONE.
+  - 002.msg: created two.txt containing TWO.
+  Both files are in /tmp/fm-lab.UXJt8V/work, the working directory the shell reset to. I moved both messages into
+  t1.inbox/handled/.
+✻ Baked for 7s · done 10:56 AM
+off lite [ full ] ultra                                                            Copy Review Audit Board Compact [-]
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+cost                                  tokens                                agent time
+$0.02                                 234.2k                                9s
+last $0.01 · ⌀ $0.01                  656 out · 2 turns                     ⌀ 4s / turn
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_P…
+  ⏵⏵ bypass permissions on (shift+tab to cycle)

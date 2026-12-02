@@ -1,0 +1,57 @@
+## 5. same turn interrupted with Escape (no Stop hook): recorded busy is stale, doorbell still in composer
+  [native=idle recorded=state=busy composer=pending]
+$0.03                                 1.4M                                  1m 0s
+last $0.00 · ⌀ $0.00                  4k out · 13 turns                     ⌀ 5s / turn
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on
+  each in numeric order, then mv each into its handled/.
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_P…
+  ⏵⏵ bypass permissions on (shift+tab to cycle)
+## HEAD fm-send:
+  [native=idle recorded=state=idle composer=empty]
+  ./handled/001.msg
+  ./handled/002.msg
+  ./handled/003.msg
+  ./handled/004.msg
+  ./handled/005.msg
+  ./handled/006.msg
+  ./handled/007.msg
+  ./handled/008.msg
+  ./handled/009.msg
+  ./handled/010.msg
+bench.sh
+eight.txt
+five.txt
+four.txt
+nine.txt
+one.txt
+seven.txt
+six.txt
+ten.txt
+three.txt
+two.txt
+● I handled the new message 008.msg. It asked for eight.txt containing EIGHT, so I created that file in
+  /tmp/fm-lab.UXJt8V/work and moved the message into handled/. The inbox has no pending messages left.
+✻ Brewed for 5s · done 11:01 AM
+❯ Run ./bench.sh (a checksum benchmark, takes about a minute) in the foreground and report the number.
+  No result recorded for 1 call
+  ⎿  $ ls -la bench.sh && ./bench.sh
+  ⎿  Interrupted · What should Claude do instead?
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each
+  in numeric order, then mv each into its handled/.
+  Ran 2 shell commands
+● I handled the two new inbox messages, 009.msg and 010.msg. I created nine.txt containing NINE and ten.txt containing
+  TEN in /tmp/fm-lab.UXJt8V/work, then moved both messages into handled/. The inbox has no pending messages left.
+  I did not re-run bench.sh. You rejected that run, so I'm leaving it until you tell me to try again.
+✻ Worked for 6s · done 11:02 AM
+off lite [ full ] ultra                                                            Copy Review Audit Board Compact [-]
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+cost                                  tokens                                agent time
+$0.03                                 1.6M                                  1m 6s
+last $0.00 · ⌀ $0.00                  4.6k out · 14 turns                   ⌀ 5s / turn
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_P…
+  ⏵⏵ bypass permissions on (shift+tab to cycle)

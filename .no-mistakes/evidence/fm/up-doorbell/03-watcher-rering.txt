@@ -1,0 +1,51 @@
+## real fm-watch.sh re-ring (base then fix): exact doorbell stuck, native stale 'working', recorded idle; fresh watcher files per run
+  [native=busy recorded=state=idle composer=pending]
+  ./005.msg
+  ./handled/001.msg
+  ./handled/002.msg
+  ./handled/003.msg
+  ./handled/004.msg
+## 3a. BASE watcher
+  watcher exit: stale: fm-lab-doorbell-21730-30333:w1:p1
+[2026-12-02T10:59:52-0400] steer-inbox delivery attempt: t1 005.msg result=1
+[2026-12-02T10:59:57-0400] steer-inbox delivery attempt: t1 005.msg result=1
+  [native=busy recorded=state=idle composer=pending]
+  ./005.msg
+  ./handled/001.msg
+  ./handled/002.msg
+  ./handled/003.msg
+  ./handled/004.msg
+## 3b. HEAD watcher
+  watcher exit: stale: fm-lab-doorbell-21730-30333:w1:p1
+[2026-12-02T11:00:00-0400] steer-inbox delivery attempt: t1 005.msg result=0
+  [native=busy recorded=state=idle composer=empty]
+  ./handled/001.msg
+  ./handled/002.msg
+  ./handled/003.msg
+  ./handled/004.msg
+  ./handled/005.msg
+five.txt
+four.txt
+one.txt
+three.txt
+two.txt
+  Ran 2 shell commands
+● I handled the one new message, 004.msg. It asked for four.txt containing FOUR, so I created that file in
+  /tmp/fm-lab.UXJt8V/work, moved the message into handled/, and the inbox has no pending messages left.
+✻ Brewed for 4s · done 10:58 AM
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each
+  in numeric order, then mv each into its handled/.
+  Ran 2 shell commands
+● I handled the one new message, 005.msg. I created five.txt containing FIVE in /tmp/fm-lab.UXJt8V/work and moved the
+  message into handled/. The inbox has no pending messages now.
+✻ Baked for 4s · done 11:00 AM
+off lite [ full ] ultra                                                            Copy Review Audit Board Compact [-]
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+cost                                  tokens                                agent time
+$0.02                                 732.9k                                24s
+last $0.00 · ⌀ $0.00                  2.2k out · 5 turns                    ⌀ 5s / turn
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · restart with CLAUDE_CODE_FORCE_SESSION_P…
+  ⏵⏵ bypass permissions on (shift+tab to cycle)
