@@ -1,0 +1,13 @@
+== real server killed under every poll until the adapter gives up (bound: 1 poll + 12 retries)
+server kills: 13; polls started: 13; surfaced output:
+error: Lavish Editor poll response was interrupted
+code: SERVER_ERROR
+help[2]: Run `lavish-axi server --verbose` or inspect `~/.lavish-axi/server.log` (`LAVISH_AXI_STATE_DIR/server.log` when set) for server startup or crash diagnostics,Re-run the last `lavish-axi poll <html-file>` command after the server is healthy
+
+== session ended by the captain: real 'ended' result surfaces at once
+session:
+  file: <tmp>/lab-lim/board.html
+  status: ended
+  ended_by: user
+next_step: The user ended this Lavish Editor session. Stop polling <tmp>/lab-lim/board.html - do not run `lavish-axi <tmp>/lab-lim/boa
+polls started: 1

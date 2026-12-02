@@ -1,0 +1,39 @@
+=== target: e56c59db real lavish-axi 0.1.100 private port 47392 ===
+  url: "http://127.0.0.1:47392/session/62fc18b7cd556269"
+  status: opened
+registered: lavish-62fc18b7cd556269 (lavish)
+armed: lavish-62fc18b7cd556269
+artifact: <tmp>/lab-target/board.html
+reconciled: published=0 started=0 stopped=0 uncertain=0 failed=0
+-- interrupt real server mid-poll (kill), pid 17985
+   wake queue:
+     (empty)
+   listener polling: yes
+   captured results: 0
+-- interrupt real server mid-poll (stop), pid 37481
+server:
+  status: stopped
+  port: 47392
+   server already restarted by retry
+   wake queue:
+     (empty)
+   listener polling: yes
+   captured results: 0
+-- captain sends feedback on the board
+{"status":"queued","pending_prompts":1,"chat":[{"role":"user","kind":"annotation","text":"ship it, captain says yes","at":"2026-12-02T16:27:58.653Z","anchor":{"kind":"element","label":"<h1>","excerpt"
+
+<tmp>/lab-target/state/procevent-inbox/lavish-62fc18b7cd556269.1.result
+   wake queue:
+     1796228878	1	check	procevent:lavish-62fc18b7cd556269:1	check: procevent lavish lavish-62fc18b7cd556269 1
+   listener polling: no
+   captured results: 1
+--- lavish-62fc18b7cd556269.1.result
+session:
+  file: <tmp>/lab-target/board.html
+  status: feedback
+prompts[1]{uid,prompt,selector,tag,text}:
+  "1","ship it, captain says yes",h1,h1,Ship it?
+next_step: "Apply the requested changes to <tmp>/lab-target/board.html. Do not respond to the user just yet. If you are continuing to wait for feedback, run `lavish-axi poll <tmp>/lab-target/board.html --agent-reply \"<message for the user>\"` without --timeout-ms to reply and keep polling. If instead you are handing back a result without starting another long-poll, run `lavish-axi reply <tmp>/lab-target/board.html --agent-reply \"<message for the user>\"` to post it and receive an acceptance receipt. Keep the reply concise. Only when a longer reply is genuinely necessary, use Markdown structure - blank-line paragraphs, `- ` / `1. ` lists, `## ` headings - so it renders scannably instead of a wall of text, and pass that body with `--agent-reply-file <path>` (`-` reads stdin) so newlines survive quoting. The Conversation panel's Markdown subset is in `lavish-axi poll --help` and README. The poll waits silently until the user sends more feedback, ends the session, or leaves every review window disconnected past the reconnect grace period - never kill it. Keep the poll in the foreground by default and let it return the feedback directly to the agent. A background poll is allowed only through a harness-native tracked background-job facility whose completion result is guaranteed to resume or notify the same agent. Never use `nohup`, shell `&`, `disown`, redirected fire-and-forget processes, or a detached terminal without an explicit verified callback merely to keep polling alive. If the harness has no completion-aware background facility, use the foreground poll or first wire a verified wake callback into the surrounding supervisor. Do not tell the user the artifact is being monitored until that wake path is live. If the poll gets killed or times out before feedback arrives, re-run it - feedback remains queued until delivery. Poll delivery consumes the response, so read it completely. If it returns browser_disconnected, the review window stayed disconnected past its reconnect grace period but the session remains resumable; ask the user whether to reopen or end it, and do neither uninvited."
+dom_snapshot: ""
+retired: lavish-62fc18b7cd556269
+leftover server: 

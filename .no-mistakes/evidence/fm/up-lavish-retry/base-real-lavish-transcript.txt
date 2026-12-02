@@ -1,0 +1,33 @@
+=== base:  real lavish-axi 0.1.100 private port 47391 ===
+  url: "http://127.0.0.1:47391/session/4e1d44c9854472e7"
+  status: opened
+registered: lavish-4e1d44c9854472e7 (lavish)
+armed: lavish-4e1d44c9854472e7
+artifact: <tmp>/lab-base/board.html
+reconciled: published=0 started=0 stopped=0 uncertain=0 failed=0
+-- interrupt real server mid-poll (kill), pid 41653
+   wake queue:
+     1796228828	1	check	procevent:lavish-4e1d44c9854472e7:1	check: procevent lavish lavish-4e1d44c9854472e7 1
+   listener polling: no
+   captured results: 1
+-- interrupt real server mid-poll (stop), pid 
+server:
+  status: not-running
+  port: 47391
+   wake queue:
+     1796228828	1	check	procevent:lavish-4e1d44c9854472e7:1	check: procevent lavish lavish-4e1d44c9854472e7 1
+   listener polling: no
+   captured results: 1
+-- captain sends feedback on the board
+curl: (7) Failed to connect to 127.0.0.1 port 47391 after 0 ms: Couldn't connect to server
+
+   wake queue:
+     1796228828	1	check	procevent:lavish-4e1d44c9854472e7:1	check: procevent lavish lavish-4e1d44c9854472e7 1
+   listener polling: no
+   captured results: 1
+--- lavish-4e1d44c9854472e7.1.result
+error: Lavish Editor poll response was interrupted
+code: SERVER_ERROR
+help[2]: Run `lavish-axi server --verbose` or inspect `~/.lavish-axi/server.log` (`LAVISH_AXI_STATE_DIR/server.log` when set) for server startup or crash diagnostics,Re-run the last `lavish-axi poll <html-file>` command after the server is healthy
+retired: lavish-4e1d44c9854472e7
+leftover server: 
