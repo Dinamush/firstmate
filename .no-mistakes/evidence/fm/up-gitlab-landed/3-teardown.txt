@@ -1,0 +1,63 @@
+before = base 5950589d, after = 6b821abf. Real scripts, real glab (anonymous, read-only), real public project gitlab.com/gitlab-org/cli, disposable lab home.
+## 1. real squash-merged gitlab.com MR !4584, source branch deleted, main has since changed the same lines; NO opt-in flags
+# task land1: copy HEAD d03fb9aea14eb859958f7553aa613b26c17332ac; remote branches holding it: 0
+# config/: []  (no park-on-review / auto-land)
+{"state":"merged","sha":"d03fb9aea14eb859958f7553aa613b26c17332ac","squash_commit_sha":"9eb2af896474b39bd76b76d88005a63a929bc2eb"}
+# merge-tree against main exit=1 (1 = conflict: content check inconclusive)
+$ [before] bin/fm-teardown.sh land1
+d03fb9ae fix(artifact-registry): escape a newline in the dnf service unit
+25a95ade fix(artifact-registry): harden the dnf refresh timer
+294f56c4 refactor(artifact-registry): trim the dnf refresh timer
+9a6a28f2 fix(artifact-registry): check where a symlinked config directory leads
+03cfd653 feat(artifact-registry): refresh the dnf token on a systemd timer
+Push the branch, land its PR, or get the captain's explicit OK to discard, then --force.
+exit=1
+<lab>/state/land1.meta
+$ [after] bin/fm-teardown.sh land1
+
+🌳 Worktree returned to pool.
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+cli: already current
+teardown land1 complete (window lab:fm-land1, worktree <lab>/th/.treehouse/cli-052b1c/3/cli)
+Backlog: land1 just finished (this home keeps no markdown backlog at <lab>/data/backlog.md). Update <lab>/data/backlog.md - move land1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+ls: cannot access '<lab>/state/land1.meta': No such file or directory
+
+## 2. adversarial: OPEN MR !4625 must still refuse
+# task land2: copy HEAD 8889717f4d72414b8a9087b4000d7b1527732700; remote branches holding it: 0
+$ [after] bin/fm-teardown.sh land2
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+REFUSED: worktree <lab>/th/.treehouse/cli-052b1c/3/cli has work not on any remote and not landed.
+unpushed commits:
+8889717f fix(cmdutils): suggest -R only where the base repo is resolved
+09bb747d feat(cmdutils): suggest -R when run outside a Git repository
+Push the branch, land its PR, or get the captain's explicit OK to discard, then --force.
+exit=1
+<lab>/state/land2.meta
+
+## 3. adversarial: merged MR !4584 but copy has one extra unpushed commit must refuse
+# task land3: copy HEAD d03fb9aea14eb859958f7553aa613b26c17332ac; remote branches holding it: 0
+7a974a66 extra
+d03fb9ae fix(artifact-registry): escape a newline in the dnf service unit
+$ [after] bin/fm-teardown.sh land3
+7a974a66 extra
+d03fb9ae fix(artifact-registry): escape a newline in the dnf service unit
+25a95ade fix(artifact-registry): harden the dnf refresh timer
+294f56c4 refactor(artifact-registry): trim the dnf refresh timer
+9a6a28f2 fix(artifact-registry): check where a symlinked config directory leads
+Push the branch, land its PR, or get the captain's explicit OK to discard, then --force.
+exit=1
+<lab>/state/land3.meta
+7a974a66 extra
+
+## 4. adversarial: merged MR but forge unreachable must refuse
+# task land4: copy HEAD d03fb9aea14eb859958f7553aa613b26c17332ac; remote branches holding it: 0
+$ [after] bin/fm-teardown.sh land4
+25a95ade fix(artifact-registry): harden the dnf refresh timer
+294f56c4 refactor(artifact-registry): trim the dnf refresh timer
+9a6a28f2 fix(artifact-registry): check where a symlinked config directory leads
+03cfd653 feat(artifact-registry): refresh the dnf token on a systemd timer
+Could not refresh remote: origin. This verdict used the last-known refs, so the work may be there; retry once the remote is reachable.
+Push the branch, land its PR, or get the captain's explicit OK to discard, then --force.
+exit=1
+<lab>/state/land4.meta

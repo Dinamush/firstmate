@@ -1,0 +1,62 @@
+before = base 5950589d, after = 6b821abf. Real scripts, real glab (anonymous, read-only), real public project gitlab.com/gitlab-org/cli, disposable lab home.
+## 1. forge unreachable: first registration still refuses, records nothing
+# task reg2: copy HEAD 8889717f4d72414b8a9087b4000d7b1527732700; remote branches holding it: 0
+$ [after] forge-unreachable bin/fm-pr-check.sh reg2 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+error: named head 8889717f4d72414b8a9087b4000d7b1527732700 is unreachable outside the worker copy; could not refresh remote: origin, so this verdict used the last-known refs and the work may be there; retry once the remote is reachable
+exit=1
+# state/reg2.meta:
+(no pr= / pr_head=)
+ls: cannot access 'state/reg2.check.sh': No such file or directory
+
+## 2. merge-time re-record of a never-registered MR: one read, head recorded (before: refused)
+$ [before] FM_PR_CHECK_MERGE=1 bin/fm-pr-check.sh reg2 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+error: named head 8889717f4d72414b8a9087b4000d7b1527732700 is unreachable outside the worker copy
+exit=1
+# real glab calls: 0
+$ [after] FM_PR_CHECK_MERGE=1 bin/fm-pr-check.sh reg2 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+armed: state/reg2.check.sh
+exit=0
+# real glab calls: 1
+    glab mr view 4625 -R https://gitlab.com/gitlab-org/cli -F json
+# state/reg2.meta:
+pr=https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+pr_head=8889717f4d72414b8a9087b4000d7b1527732700
+state/reg2.check.sh
+
+## 3. merge-time re-record with a recorded head, forge unreachable: no read, head kept (twice)
+$ [after] FM_PR_CHECK_MERGE=1 forge-unreachable bin/fm-pr-check.sh reg2 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+armed: state/reg2.check.sh
+exit=0
+$ [after] FM_PR_CHECK_MERGE=1 forge-unreachable bin/fm-pr-check.sh reg2 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+armed: state/reg2.check.sh
+exit=0
+# real glab calls: 0
+# state/reg2.meta:
+pr=https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+pr_head=8889717f4d72414b8a9087b4000d7b1527732700
+state/reg2.check.sh
+
+## 4. recorded pr= names a different MR: its head is not reused
+# state/reg2.meta:
+pr=https://gitlab.com/gitlab-org/cli/-/merge_requests/4624
+pr_head=1383985a19a31bf119c6487440238bd52ed93b37
+ls: cannot access 'state/reg2.check.sh': No such file or directory
+$ [after] FM_PR_CHECK_MERGE=1 bin/fm-pr-check.sh reg2 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+armed: state/reg2.check.sh
+exit=0
+# real glab calls: 1
+    glab mr view 4625 -R https://gitlab.com/gitlab-org/cli -F json
+# state/reg2.meta:
+pr=https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+pr_head=8889717f4d72414b8a9087b4000d7b1527732700
+state/reg2.check.sh
+
+## 5. ready-for-review read on the registered task (fm-review-diff): recorded GitLab head ignored with the documented warning
+$ [after] bin/fm-review-diff.sh reg2 --stat
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+warning: PR head unavailable; diff may lag the open PR (using local branch fm/reg2)
+diff base: origin/main
+ internal/cmdutils/factory.go      |  8 ++++++++
+ internal/cmdutils/factory_test.go | 14 ++++++++++++++
+ 2 files changed, 22 insertions(+)
+exit=0

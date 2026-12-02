@@ -1,0 +1,19 @@
+before = base 5950589d, after = 6b821abf. Real scripts, real glab (anonymous, read-only), real public project gitlab.com/gitlab-org/cli, disposable lab home.
+## Registration of a real open gitlab.com MR whose head is on no branch of origin
+# task reg1: copy HEAD 8889717f4d72414b8a9087b4000d7b1527732700; remote branches holding it: 0
+$ [before] bin/fm-pr-check.sh reg1 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: named head 8889717f4d72414b8a9087b4000d7b1527732700 is unreachable outside the worker copy
+exit=1
+# state/reg1.meta:
+(no pr= / pr_head=)
+ls: cannot access 'state/reg1.check.sh': No such file or directory
+$ [after] bin/fm-pr-check.sh reg1 https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+armed: state/reg1.check.sh
+exit=0
+# state/reg1.meta:
+pr=https://gitlab.com/gitlab-org/cli/-/merge_requests/4625
+pr_head=8889717f4d72414b8a9087b4000d7b1527732700
+state/reg1.check.sh
+forge head: 8889717f4d72414b8a9087b4000d7b1527732700

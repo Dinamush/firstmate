@@ -1,0 +1,36 @@
+before = base 5950589d, after = 6b821abf. Real scripts, real glab (anonymous, read-only), real public project gitlab.com/gitlab-org/cli, disposable lab home.
+## 1. copy HEAD differs from the MR head (pipeline rebased the branch): registers, then the armed watch reports the real merge
+# task rb1: copy HEAD d03fb9aea14eb859958f7553aa613b26c17332ac; remote branches holding it: 0
+# 5 commits rewritten; copy HEAD now a85ee67c8f06aef9ce6ef3b65fe4e4dc4c15d05b
+$ [before] bin/fm-pr-check.sh rb1 https://gitlab.com/gitlab-org/cli/-/merge_requests/4584
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: named head a85ee67c8f06aef9ce6ef3b65fe4e4dc4c15d05b is unreachable outside the worker copy
+exit=1
+$ [after] bin/fm-pr-check.sh rb1 https://gitlab.com/gitlab-org/cli/-/merge_requests/4584
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+armed: state/rb1.check.sh
+exit=0
+# state/rb1.meta:
+pr=https://gitlab.com/gitlab-org/cli/-/merge_requests/4584
+pr_head=d03fb9aea14eb859958f7553aa613b26c17332ac
+state/rb1.check.sh
+$ bash state/rb1.check.sh
+merged
+exit=0
+
+## 2. same rewritten copy, no opt-in flags: teardown
+$ [before] bin/fm-teardown.sh rb1
+1bfd37c0 refactor(artifact-registry): trim the dnf refresh timer
+c8ec2bc7 fix(artifact-registry): check where a symlinked config directory leads
+d86845c0 feat(artifact-registry): refresh the dnf token on a systemd timer
+Push the branch, land its PR, or get the captain's explicit OK to discard, then --force.
+exit=1
+$ [after] bin/fm-teardown.sh rb1
+teardown rb1 complete (window lab:fm-rb1, worktree <lab>/th/.treehouse/cli-052b1c/6/cli)
+exit=0
+
+## 3. with config/auto-land still present: teardown accepts as before
+# task land5: copy HEAD d03fb9aea14eb859958f7553aa613b26c17332ac; remote branches holding it: 0
+$ [after] bin/fm-teardown.sh land5
+teardown land5 complete (window lab:fm-land5, worktree <lab>/th/.treehouse/cli-052b1c/6/cli)
+exit=0
