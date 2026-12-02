@@ -1,0 +1,42 @@
+### before-review-fix(02fa79b6): TERM during the final backlog commit of a held relaunch
+$ bin/fm-control.sh held-a1 exit 2>&1 | tail -1; bash /tmp/fm-lab.8l50kJ/w.sh
+stopped held-a1 harness=claude backend=tmux endpoint=primary:fm-held-a1 worktree=/tmp/fm-lab.8l50kJ/pool/.treehouse/demo-37020b/1/demo
+worker window fm-held-a1: foreground=bash
+NO claude process in the worker window
+[exit 0]
+
+$ PATH=/tmp/fm-lab.8l50kJ/shim:$PATH /tmp/fm-lab.8l50kJ/prefix/bin/fm-spawn.sh held-a1 --relaunch --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: spawn of held-a1 was interrupted after launch delivery began; preservation could not be verified: its backlog item reads in_flight yes no; close out its paired task record and backlog item by hand
+[exit 143]
+
+$ cat /tmp/fm-lab.8l50kJ/shim.log; bash /tmp/fm-lab.8l50kJ/w.sh; ls /tmp/fm-lab.8l50kJ/state/held-a1.meta; grep held-a1 /tmp/fm-lab.8l50kJ/data/backlog.md
+[shim] TERM -> fm-spawn 41673
+worker window fm-held-a1: foreground=claude
+51547       00:01 claude
+/tmp/fm-lab.8l50kJ/state/held-a1.meta
+- [ ] held-a1 - Demo board worker (repo: demo) (kind: ship) (since 2026-12-02) (hold: captain picking a board direction) (hold-kind: captain)
+[exit 0]
+
+### HEAD(9041803f): TERM during the final backlog commit of a held relaunch
+$ bin/fm-control.sh held-a1 exit 2>&1 | tail -1; bash /tmp/fm-lab.8l50kJ/w.sh
+stopped held-a1 harness=claude backend=tmux endpoint=primary:fm-held-a1 worktree=/tmp/fm-lab.8l50kJ/pool/.treehouse/demo-37020b/1/demo
+worker window fm-held-a1: foreground=bash
+NO claude process in the worker window
+[exit 0]
+
+$ PATH=/tmp/fm-lab.8l50kJ/shim:$PATH bin/fm-spawn.sh held-a1 --relaunch --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: spawn of held-a1 was interrupted after launch delivery began; verified preserved: its paired task record is present and its backlog item is In flight
+[exit 143]
+
+$ cat /tmp/fm-lab.8l50kJ/shim.log; bash /tmp/fm-lab.8l50kJ/w.sh; ls /tmp/fm-lab.8l50kJ/state/held-a1.meta; grep held-a1 /tmp/fm-lab.8l50kJ/data/backlog.md
+[shim] TERM -> fm-spawn 96638
+worker window fm-held-a1: foreground=claude
+ 6277       00:01 claude
+/tmp/fm-lab.8l50kJ/state/held-a1.meta
+- [ ] held-a1 - Demo board worker (repo: demo) (kind: ship) (since 2026-12-02) (hold: captain picking a board direction) (hold-kind: captain)
+[exit 0]
+

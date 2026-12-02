@@ -1,0 +1,6 @@
+ok - relaunch re-reads the backlog item instead of blindly re-running the transition
+ok - relaunch heals an item that drifted out of In flight while the task stayed live
+ok - relaunch replaces the worker of captain-held in-flight work and keeps the hold
+ok - an interrupted relaunch verifies a held in-flight item as preserved
+ok - relaunch refuses an item it cannot carry before stopping the running agent
+ok - away supervision relaunches existing In-flight and queued items under the saturated fresh-spawn spend cap

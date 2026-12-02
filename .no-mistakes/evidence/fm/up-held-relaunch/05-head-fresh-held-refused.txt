@@ -1,0 +1,43 @@
+### HEAD: a FRESH dispatch of captain-held work is still refused
+$ tasks-axi rm fresh-b2 --file /tmp/fm-lab.8l50kJ/data/backlog.md >/dev/null 2>&1; tasks-axi add fresh-b2 Fresh --kind ship --repo demo --queue --file /tmp/fm-lab.8l50kJ/data/backlog.md | head -1; tasks-axi hold fresh-b2 --reason waiting --kind captain --file /tmp/fm-lab.8l50kJ/data/backlog.md | head -5
+ok: added fresh-b2 (ship, repo demo) -> Queued
+ok: hold fresh-b2 -> held (captain)
+task:
+  id: fresh-b2
+  title: Fresh
+  state: queued
+[exit 0]
+
+$ bin/fm-spawn.sh fresh-b2 projects/demo --mode local-only --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: this home's backlog item fresh-b2 is not dispatchable in state queued yes no; refusing before creating its endpoint or local copy
+[exit 1]
+
+$ ls /tmp/fm-lab.8l50kJ/state/fresh-b2.meta; tmux list-windows -t primary -F '#W'
+ls: cannot access '/tmp/fm-lab.8l50kJ/state/fresh-b2.meta': No such file or directory
+bash
+fm-held-a1
+[exit 0]
+
+$ tasks-axi rm fresh-b2 --file /tmp/fm-lab.8l50kJ/data/backlog.md >/dev/null 2>&1; tasks-axi add fresh-b2 Fresh --kind ship --repo demo --start --file /tmp/fm-lab.8l50kJ/data/backlog.md | head -1; tasks-axi hold fresh-b2 --reason waiting --kind captain --file /tmp/fm-lab.8l50kJ/data/backlog.md | head -5
+ok: added fresh-b2 (ship, repo demo) -> In flight
+ok: hold fresh-b2 -> held (captain)
+task:
+  id: fresh-b2
+  title: Fresh
+  state: in_flight
+[exit 0]
+
+$ bin/fm-spawn.sh fresh-b2 projects/demo --mode local-only --yolo off --harness claude
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+error: this home's backlog item fresh-b2 is not dispatchable in state in_flight yes no; refusing before creating its endpoint or local copy
+[exit 1]
+
+$ ls /tmp/fm-lab.8l50kJ/state/fresh-b2.meta; tmux list-windows -t primary -F '#W'
+ls: cannot access '/tmp/fm-lab.8l50kJ/state/fresh-b2.meta': No such file or directory
+bash
+fm-held-a1
+[exit 0]
+

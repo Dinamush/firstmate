@@ -1,0 +1,83 @@
+### HEAD: rows a relaunch cannot carry must refuse with the worker still alive
+$ bash /tmp/fm-lab.8l50kJ/w.sh
+worker window fm-held-a1: foreground=claude
+96143       00:16 claude
+[exit 0]
+
+--- held AND blocked in-flight
+$ tasks-axi add blk-1 Blocker --kind ship --repo demo --file /tmp/fm-lab.8l50kJ/data/backlog.md | head -1; tasks-axi block held-a1 --by blk-1 --file /tmp/fm-lab.8l50kJ/data/backlog.md | head -1; cat /tmp/fm-lab.8l50kJ/data/backlog.md
+ok: added blk-1 (ship, repo demo) -> Queued
+ok: block held-a1 -> blocked-by blk-1
+## In flight
+- [ ] held-a1 - Demo board worker blocked-by: blk-1 (repo: demo) (kind: ship) (since 2026-12-02) (hold: captain picking a board direction) (hold-kind: captain)
+## Queued
+- [ ] blk-1 - Blocker (repo: demo) (kind: ship) (since 2026-12-02)
+## Done
+[exit 0]
+
+$ bin/fm-control.sh held-a1 relaunch --note x
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+error: task held-a1's backlog item is in state in_flight yes yes, which a relaunch cannot carry; refusing before the running agent is stopped
+[exit 1]
+
+$ bash /tmp/fm-lab.8l50kJ/w.sh
+worker window fm-held-a1: foreground=claude
+96143       00:19 claude
+[exit 0]
+
+--- held, moved back to Queued
+$ tasks-axi unblock held-a1 --by blk-1 --file /tmp/fm-lab.8l50kJ/data/backlog.md | head -1; cp /tmp/fm-lab.8l50kJ/data/backlog.md /tmp/fm-lab.8l50kJ/data/backlog.md.save; sed -i '/held-a1/d' /tmp/fm-lab.8l50kJ/data/backlog.md; sed -i "/^## Queued/a $(grep held-a1 /tmp/fm-lab.8l50kJ/data/backlog.md.save)" /tmp/fm-lab.8l50kJ/data/backlog.md; cat /tmp/fm-lab.8l50kJ/data/backlog.md
+ok: unblock held-a1 -> cleared blk-1
+## In flight
+## Queued
+- [ ] held-a1 - Demo board worker (repo: demo) (kind: ship) (since 2026-12-02) (hold: captain picking a board direction) (hold-kind: captain)
+- [ ] blk-1 - Blocker (repo: demo) (kind: ship) (since 2026-12-02)
+## Done
+[exit 0]
+
+$ bin/fm-control.sh held-a1 relaunch --note x
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+error: task held-a1's backlog item is in state queued yes no, which a relaunch cannot carry; refusing before the running agent is stopped
+[exit 1]
+
+$ bash /tmp/fm-lab.8l50kJ/w.sh
+worker window fm-held-a1: foreground=claude
+96143       00:22 claude
+[exit 0]
+
+--- item missing from the backlog
+$ sed -i '/held-a1/d' /tmp/fm-lab.8l50kJ/data/backlog.md; cat /tmp/fm-lab.8l50kJ/data/backlog.md
+## In flight
+## Queued
+- [ ] blk-1 - Blocker (repo: demo) (kind: ship) (since 2026-12-02)
+## Done
+[exit 0]
+
+$ bin/fm-control.sh held-a1 relaunch --note x
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+error: task held-a1 has no backlog item in this home, so its replacement would be refused; refusing before the running agent is stopped
+[exit 1]
+
+$ bash /tmp/fm-lab.8l50kJ/w.sh
+worker window fm-held-a1: foreground=claude
+96143       00:26 claude
+[exit 0]
+
+--- backlog restored to held in-flight: relaunch works again
+$ cp /tmp/fm-lab.8l50kJ/data/backlog.md.save /tmp/fm-lab.8l50kJ/data/backlog.md; bin/fm-control.sh held-a1 relaunch --note y
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+relaunched held-a1 harness=claude from=claude model=default effort=default backend=tmux endpoint=primary:fm-held-a1 worktree=/tmp/fm-lab.8l50kJ/pool/.treehouse/demo-37020b/1/demo
+[exit 0]
+
+$ bash /tmp/fm-lab.8l50kJ/w.sh; cat /tmp/fm-lab.8l50kJ/data/backlog.md
+worker window fm-held-a1: foreground=claude
+74998       00:01 claude
+## In flight
+- [ ] held-a1 - Demo board worker (repo: demo) (kind: ship) (since 2026-12-02) (hold: captain picking a board direction) (hold-kind: captain)
+## Queued
+- [ ] blk-1 - Blocker (repo: demo) (kind: ship) (since 2026-12-02)
+## Done
+[exit 0]
+

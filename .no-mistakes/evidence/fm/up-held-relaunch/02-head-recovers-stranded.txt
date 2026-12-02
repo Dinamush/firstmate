@@ -1,0 +1,20 @@
+### HEAD: recover the task stranded by the base code (still held, no worker)
+$ bin/fm-control.sh held-a1 relaunch --note 'recover stranded'
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.8l50kJ
+WARNING: watcher still down (same stale episode; last beat: never, grace 300s) - full banner already printed this episode.
+relaunched held-a1 harness=claude from=claude model=default effort=default backend=tmux endpoint=primary:fm-held-a1 worktree=/tmp/fm-lab.8l50kJ/pool/.treehouse/demo-37020b/1/demo
+[exit 0]
+
+$ bash /tmp/fm-lab.8l50kJ/w.sh
+worker window fm-held-a1: foreground=claude
+41309       00:00 claude
+[exit 0]
+
+$ cat /tmp/fm-lab.8l50kJ/data/backlog.md
+## In flight
+- [ ] held-a1 - Demo board worker (repo: demo) (kind: ship) (since 2026-12-02) (hold: captain picking a board direction) (hold-kind: captain)
+## Queued
+## Done
+[exit 0]
+
