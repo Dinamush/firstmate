@@ -1,0 +1,143 @@
+=== 01 BEFORE FIX (865424be): open GitHub PR
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 75425
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-cfd78f/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (8s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 02 open GitHub PR
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+REFUSED: task task-x1's pull request https://github.com/kunchenguid/firstmate/pull/8946 is still open, so its work has not landed.
+Wait for the merge, close the pull request if the work is abandoned, or get the captain's explicit OK, then --force.
+exit=1  (4s)
+after: record=kept worker-window=alive work-file=present backlog=in_flight
+
+=== 03 open GitHub PR with --force
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 --force
+teardown: reaping leaked worktree process(es) for task-x1: 5494
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-56f81e/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (7s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 04 closed unmerged GitHub PR
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8919   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 27271
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-0c0404/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (8s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 05 merged GitHub PR
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8909   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 49210
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-9e349c/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (7s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 06 open GitLab MR, no opt-in flags
+recorded pr: https://gitlab.com/gitlab-org/cli/-/merge_requests/4625   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+REFUSED: task task-x1's pull request https://gitlab.com/gitlab-org/cli/-/merge_requests/4625 is still open, so its work has not landed.
+Wait for the merge, close the pull request if the work is abandoned, or get the captain's explicit OK, then --force.
+exit=1  (4s)
+after: record=kept worker-window=alive work-file=present backlog=in_flight
+
+=== 07 closed GitLab MR
+recorded pr: https://gitlab.com/gitlab-org/cli/-/merge_requests/4618   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 87436
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-4290c6/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (7s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 08 open GitHub PR, forge unreachable
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 18817
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-79a89a/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (7s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 09 forge accepts connection and never answers
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 39428
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-b1b294/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (17s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 10 scout task with report and open PR recorded
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=scout  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+fm-captain-hold: origin task-x1 has no completed captain-call inventory
+REFUSED: scout task task-x1 has not passed the captain-call completion gate.
+Inventory its report and any visual review through bin/fm-captain-hold.sh before teardown.
+exit=1  (4s)
+after: record=kept worker-window=alive work-file=present backlog=in_flight
+
+=== 11 no PR recorded
+recorded pr: -   kind=ship  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 92864
+
+🌳 Worktree returned to pool.
+demo: already current
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-629a41/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (7s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
+=== 12 unpushed work, open PR
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=ship  branch pushed: no
+$ bin/fm-teardown.sh task-x1 
+REFUSED: worktree $LAB/pool/.treehouse/demo-3e0f6c/1/demo has work not on any remote and not landed.
+unpushed commits:
+ebe0cbb work
+Push the branch, land its PR, or get the captain's explicit OK to discard, then --force.
+exit=1  (4s)
+after: record=kept worker-window=alive work-file=present backlog=in_flight
+
+complete: task-x1 captain-call inventory reviewed
+=== 10b scout task, inventory completed, open PR recorded (replaces 10)
+recorded pr: https://github.com/kunchenguid/firstmate/pull/8946   kind=scout  branch pushed: yes
+$ bin/fm-teardown.sh task-x1 
+teardown: reaping leaked worktree process(es) for task-x1: 36723
+
+🌳 Worktree returned to pool.
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree $LAB/pool/.treehouse/demo-a8addf/1/demo)
+Backlog: task-x1 is closed in $LAB/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+exit=0  (13s)
+after: record=removed worker-window=gone work-file=returned backlog=done
+
