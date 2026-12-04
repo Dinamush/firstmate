@@ -1,0 +1,11 @@
+== B-base: BASE code (71d8e6ab), recorded idle + native busy (stale Herdr working, shimmed)
+v1 gen=g1796386969.24288.2073 seq=3 state=idle source=claude-hook event=stop ts=1796386990
+real native busy_state: unknown
+ring rc=1
+-- pane after ring:
+                                             0 out · 0 turns
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order,
+  then mv each into its handled/.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

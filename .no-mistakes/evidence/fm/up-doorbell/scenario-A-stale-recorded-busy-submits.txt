@@ -1,0 +1,23 @@
+== A: stale recorded busy (interrupt fired no Stop hook) + real tmux native read, no shim -> must submit
+v1 gen=g1796386969.24288.2073 seq=4 state=busy source=claude-hook event=user-prompt-submit ts=1796387012
+-- pane before ring:
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order,
+  then mv each into its handled/.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+real native busy_state: unknown
+ring rc=0
+-- pane after ring:
+  ⎿  $ cd /tmp/fm-lab.NHj0FJ/state/t1.inbox && ls -la; for f in $(ls *.msg 2>/dev/null | sort -n); do echo "== $f"; cat "$f"; done
+✽ Boogieing… (4s · ↓ 155 tokens · thinking)
+  ⎿  Tip: Set COLORTERM=truecolor for richer colors
+off lite [ full ] ultra                                                                                 Copy Review Audit Board Compact [-]
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+cost                                         tokens                                       agent time
+$0.33                                        185.1k                                       11s
+last $0.33 · ⌀ $0.16                         749 out · 2 turns                            ⌀ 5s / turn
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt

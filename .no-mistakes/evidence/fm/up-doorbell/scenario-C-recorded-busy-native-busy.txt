@@ -1,0 +1,13 @@
+== C: recorded busy + native busy (shim) -> must stay pending
+v1 gen=g1796386969.24288.2073 seq=2 state=busy source=claude-hook event=user-prompt-submit ts=1796386969
+real native busy_state: unknown
+ring rc=1
+-- pane after ring:
+cost                                         tokens                                       agent time
+$0.00                                        0                                            0s
+                                             0 out · 0 turns
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ : Firstmate instruction waiting: list "$FM_TASK_INBOX"/*.msg in your 't1.inbox' steering inbox, read and act on each in numeric order,
+  then mv each into its handled/.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

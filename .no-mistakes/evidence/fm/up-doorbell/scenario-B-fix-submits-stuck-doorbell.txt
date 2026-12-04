@@ -1,0 +1,19 @@
+== B-fix: FIXED code (e5e865a8), recorded idle + native busy (stale Herdr working, shimmed)
+v1 gen=g1796386969.24288.2073 seq=3 state=idle source=claude-hook event=stop ts=1796386990
+real native busy_state: unknown
+ring rc=0
+-- pane after ring:
+  then mv each into its handled/.
+  Ran 1 shell command · 1 failed
+● $FM_TASK_INBOX is unset in my shell. Let me look for the t1.inbox directory.
+  Running 1 shell command…
+· Seasoning… (4s · ↓ 154 tokens · thinking)
+off lite [ full ] ultra                                                                                 Copy Review Audit Board Compact [-]
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+cost                                         tokens                                       agent time
+$0.00                                        0                                            0s
+                                             0 out · 0 turns
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle) · esc to interrupt
