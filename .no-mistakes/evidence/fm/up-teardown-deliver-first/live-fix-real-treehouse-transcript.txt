@@ -1,0 +1,32 @@
+
+$ treehouse get --lease (real pool)
+leased slot: /tmp/fm-teardown-tests.BbUmuQ/live-mate/pool/.treehouse/project-a89a22/1/project
+
+$ fm-teardown.sh task-x1   (parent channel unwritable)
+actionable: child outcome needs parent report: child=task-x1 state=done
+error: task-x1's final outcome has not reached the parent channel; retaining every durable task record so a rerun can retry the delivery
+exit=1
+
+$ state after refusal
+slot branch: fm/task-x1
+task records: task-x1.meta task-x1.status 
+treehouse status:
+  A new version of treehouse is available: v2.3.0 → v3.1.8
+  Run "treehouse update" to update
+  
+  1     leased       /tmp/fm-teardown-tests.BbUmuQ/live-mate/pool/.treehouse/project-a89a22/1/project
+
+$ repair channel, drain wake queue, rerun fm-teardown.sh task-x1
+🌳 Worktree returned to pool.
+teardown task-x1 complete (window firstmate:fm-task-x1, worktree /tmp/fm-teardown-tests.BbUmuQ/live-mate/pool/.treehouse/project-a89a22/1/project)
+Backlog: task-x1 just finished (this home keeps no markdown backlog at /tmp/fm-teardown-tests.BbUmuQ/live-mate/data/backlog.md). Update /tmp/fm-teardown-tests.BbUmuQ/live-mate/data/backlog.md - move task-x1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+exit=0
+
+$ state after rerun
+parent channel: done [key=child-outcome-task-x1-done-a1b4451a]: child task-x1 done: PR https://github.com/example/repo/pull/9 checks green pr=https://github.com/example/repo/pull/9 mode=local-only
+task records left: 0
+treehouse status:
+  A new version of treehouse is available: v2.3.0 → v3.1.8
+  Run "treehouse update" to update
+  
+  1     available    /tmp/fm-teardown-tests.BbUmuQ/live-mate/pool/.treehouse/project-a89a22/1/project
