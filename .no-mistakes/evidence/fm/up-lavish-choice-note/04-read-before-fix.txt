@@ -1,0 +1,22 @@
+$ bin/fm-procevent-lavish.sh read result.txt   # base 5091e530
+SESSION-ENDING MESSAGE: (none)
+
+declared_items: 1
+presented_items: 1
+malformed_items: 0
+complete: yes
+lifecycle: feedback
+session_ended: (unset)
+annotation_count: 1
+captain_message_count: 0
+
+ANNOTATIONS
+ANNOTATION 1 of 1
+element_uid: 1
+element_selector: div#bb-call > div > div > form
+tag: choice
+text:
+| Hero direction -> b - keep the café headline, señor
+END ANNOTATIONS
+END LAVISH RESULT (1 of 1)
+exit=0

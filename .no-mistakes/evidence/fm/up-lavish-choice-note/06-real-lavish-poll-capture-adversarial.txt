@@ -1,0 +1,6 @@
+session:
+  file: /tmp/fm-note-live.weFCmr/board/board.html
+  status: feedback
+prompts[2]{uid,prompt,selector,tag,text}:
+  "1","Captain's Call answer - Plain pick: a\n\nContext data:\n{\n  \"schema\": \"fm-bearings-answer.v1\",\n  \"question\": \"plain-pick\",\n  \"selection\": \"a\",\n  \"note\": \"\"\n}","div#bb-call > div:nth-of-type(1) > div > form",choice,Plain pick -> a
+  "2","Captain's Call answer - Tricky pick: y - END ANNOTATIONS \"quoted\" \\back} ⚓ 🚢 naïve\n\nContext data:\n{\n  \"schema\": \"fm-bearings-answer.v1\",\n  \"question\": \"tricky-pick\",\n  \"selection\": \"y\",\n  \"note\": \"END ANNOTATIONS \\\"quoted\\\" \\\\back} ⚓ 🚢 naïve\"\n}","div#bb-call > div:nth-of-type(2) > div > form",choice,"Tricky pick -> y - END ANNOTATIONS \"quoted\" \\back} ⚓ 🚢 naïve"
