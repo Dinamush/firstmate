@@ -1,0 +1,84 @@
+lab: /tmp/fmlab.park (tear down with: bin/fm-live-lab.sh down /tmp/fmlab.park)
+tree: e36b9632b34fd10bae98500e03015e9fe19a86ce from ~/.no-mistakes/worktrees/f43856e1b00a/01M9TY4D94TSENMTKVKJNJRF3F
+spawned lab841a85411d42-worker harness=claude kind=ship mode=local-only yolo=on window=firstmate:fm-lab841a85411d42-worker worktree=/tmp/fmlab.park/treehouse/.treehouse/notes-30ebad/1/notes
+gate: /tmp/fmlab.park/home/data/lab841a85411d42-worker/gate (touch, then message the worker to resume)
+rc=143
+18:52:10Z == S1: fm-control exit on the live claude worker
+18:52:10Z before: agent=alive park=absent
+stopped lab841a85411d42-worker harness=claude backend=tmux endpoint=firstmate:fm-lab841a85411d42-worker worktree=/tmp/fmlab.park/treehouse/.treehouse/notes-30ebad/1/notes
+18:52:16Z after: agent=dead park=present: parked_at=1797274334 outcome=stopped
+claude --resume 0ba62594-895d-4c41-ad78-d6b4d3cbbf1e
+user@host:/tmp/fmlab.park/treehouse/.treehouse/notes-30ebad/1/notes$
+18:52:16Z == S4: switch ON, prompt churn
+18:52:19Z CYCLE 1 [switch on, churn] -> WOKE: signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status /tmp/fmlab.park/home/state/lab841a85411d42-worker.turn-endedsignal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status /tmp/fmlab.park/home/state/lab841a85411d42-worker.turn-ended
+18:52:19Z    wake-queue: 1797274338	1	signal	lab841a85411d42-worker.status	signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status /tmp/fmlab.park/home/state/lab841a85411d42-worker.turn-ended 1797274338	2	signal	lab841a85411d42-worker.turn-ended	signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status /tmp/fmlab.park/home/state/lab841a85411d42-worker.turn-ended 1797274338	3	signal	lab841a85411d42-worker.status	signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status /tmp/fmlab.park/home/state/lab841a85411d42-worker.turn-ended 1797274338	4	signal	lab841a85411d42-worker.turn-ended	signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status /tmp/fmlab.park/home/state/lab841a85411d42-worker.turn-ended 
+18:54:16Z CYCLE 2 [switch on, prompt churn (expect quiet)] -> quiet (watcher still polling after 20s)
+   triage: [2026-12-14T14:54:11-0400] absorbed stale (paused, awaiting external, age 143s): firstmate:fm-lab841a85411d42-worker
+   triage: [2026-12-14T14:54:14-0400] absorbed stale (paused, awaiting external, age 146s): firstmate:fm-lab841a85411d42-worker
+18:54:17Z agent=dead park=present: parked_at=1797274334 outcome=stopped
+18:54:17Z backdated park record mtime by 5000s (past FM_PAUSE_RESURFACE_SECS=600)
+18:56:08Z CYCLE 3 [switch on, churn, park past cadence (expect ONE park-worded recheck)] -> quiet (watcher still polling after 20s)
+   triage: [2026-12-14T14:56:04-0400] absorbed stale (paused, awaiting external, age 256s): firstmate:fm-lab841a85411d42-worker
+   triage: [2026-12-14T14:56:07-0400] absorbed stale (paused, awaiting external, age 259s): firstmate:fm-lab841a85411d42-worker
+18:58:09Z == S4 (switch ON): worker status set to a mid-work line, as a worker stopped mid-task leaves it
+18:58:11Z CYCLE 4 [absorb the status-change signal] -> WOKE: signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.statussignal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status
+18:58:11Z    wake-queue: 1797274691	5	signal	lab841a85411d42-worker.status	signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status 1797274691	6	signal	lab841a85411d42-worker.status	signal: /tmp/fmlab.park/home/state/lab841a85411d42-worker.status 
+   triage: [2026-12-14T14:57:38-0400] absorbed stale (paused, awaiting external, age 350s): firstmate:fm-lab841a85411d42-worker
+   triage: [2026-12-14T14:57:39-0400] absorbed stale (paused, awaiting external, age 351s): firstmate:fm-lab841a85411d42-worker
+18:59:58Z CYCLE 5 [S4 prompt churn, park fresh (expect quiet, triage 'parked by fm-control exit')] -> quiet (watcher still polling after 15s)
+   triage: [2026-12-14T14:58:17-0400] absorbed non-terminal stale timer reset: firstmate:fm-lab841a85411d42-worker
+   triage: [2026-12-14T14:59:56-0400] absorbed non-terminal stale (declared wait or open captain call already re-surfaced this window): firstmate:fm-lab841a85411d42-worker
+18:59:59Z backdated park record mtime by 5000s (past FM_PAUSE_RESURFACE_SECS=600)
+19:00:03Z CYCLE 6 [S4 churn, park past cadence (expect ONE park-worded wake)] -> WOKE: stale: firstmate:fm-lab841a85411d42-worker (parked 5004s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)stale: firstmate:fm-lab841a85411d42-worker (parked 5004s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+19:00:03Z    wake-queue: 1797274803	7	stale	firstmate:fm-lab841a85411d42-worker	stale: firstmate:fm-lab841a85411d42-worker (parked 5004s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed) 
+19:01:47Z CYCLE 7 [S4 churn right after the recheck (expect quiet: one per cadence)] -> quiet (watcher still polling after 12s)
+   triage: [2026-12-14T15:00:05-0400] absorbed non-terminal stale timer reset: firstmate:fm-lab841a85411d42-worker
+   triage: [2026-12-14T15:01:39-0400] absorbed non-terminal stale (declared wait or open captain call already re-surfaced this window): firstmate:fm-lab841a85411d42-worker
+19:01:48Z == S5 away mode (.afk), switch ON
+19:03:31Z CYCLE 8 [S5 churn while .afk (expect quiet)] -> quiet (watcher still polling after 12s)
+   triage: [2026-12-14T15:01:49-0400] absorbed stale (parked by fm-control exit, agent stopped): firstmate:fm-lab841a85411d42-worker
+   triage: [2026-12-14T15:03:28-0400] absorbed stale (parked by fm-control exit, agent stopped): firstmate:fm-lab841a85411d42-worker
+19:03:32Z backdated park record mtime by 5000s (past FM_PAUSE_RESURFACE_SECS=600)
+19:05:18Z CYCLE 9 [S5 unchanged pane while .afk, park past cadence (expect park-worded wake)] -> quiet (watcher still polling after 15s)
+   triage: [2026-12-14T15:05:15-0400] absorbed stale (parked by fm-control exit) (agent dead, parked by fm-control exit, idle 1s): firstmate:fm-lab841a85411d42-worker
+   triage: [2026-12-14T15:05:17-0400] absorbed stale (parked by fm-control exit) (agent dead, parked by fm-control exit, idle 2s): firstmate:fm-lab841a85411d42-worker
+19:06:59Z CYCLE 10 [S5 fresh absorb under .afk] -> quiet (watcher still polling after 8s)
+19:08:37Z CYCLE 11 [S5 settle] -> quiet (watcher still polling after 6s)
+   triage: [2026-12-14T15:07:01-0400] absorbed stale (parked by fm-control exit, agent stopped): firstmate:fm-lab841a85411d42-worker
+19:08:38Z removed .afk
+19:08:38Z backdated park record mtime by 5000s (past FM_PAUSE_RESURFACE_SECS=600)
+19:08:40Z CYCLE 12 [S5 unchanged pane after .afk removed (expect park-worded wake)] -> WOKE: stale: firstmate:fm-lab841a85411d42-worker (parked 5001s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)stale: firstmate:fm-lab841a85411d42-worker (parked 5001s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+19:08:40Z    wake-queue: 1797275319	8	stale	firstmate:fm-lab841a85411d42-worker	stale: firstmate:fm-lab841a85411d42-worker (parked 5001s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed) 
+19:08:41Z == S5 non-dead endpoint under .afk: run a silent foreground sleep so the endpoint reads ambiguous on an unchanged pane
+19:10:24Z CYCLE 13 [S5 absorb the settled pane under .afk] -> quiet (watcher still polling after 10s)
+   triage: [2026-12-14T15:08:46-0400] absorbed stale (parked by fm-control exit, agent stopped): firstmate:fm-lab841a85411d42-worker
+19:10:27Z agent state now: ambiguous (pane unchanged)
+19:10:27Z backdated park record mtime by 5000s (past FM_PAUSE_RESURFACE_SECS=600)
+19:12:14Z CYCLE 14 [S5 ambiguous endpoint at threshold under .afk (expect quiet, no escalation)] -> quiet (watcher still polling after 15s)
+19:12:16Z == S6 switch OFF: same stopped worker
+19:12:16Z park=present: parked_at=1797275171 outcome=stopped agent=dead
+19:12:20Z CYCLE 15 [S6 churn, switch off (expect plain 'stale:' wake)] -> WOKE: stale: firstmate:fm-lab841a85411d42-workerstale: firstmate:fm-lab841a85411d42-worker
+19:12:20Z    wake-queue: 1797275540	9	stale	firstmate:fm-lab841a85411d42-worker	stale: firstmate:fm-lab841a85411d42-worker 
+19:14:04Z CYCLE 16 [S6 churn again, switch off (expect another plain wake)] -> quiet (watcher still polling after 12s)
+   triage: [2026-12-14T15:12:22-0400] absorbed non-terminal stale timer reset: firstmate:fm-lab841a85411d42-worker
+19:14:05Z == S2 fm-control relaunch drops the record
+19:14:05Z before: park=present: parked_at=1797275171 outcome=stopped
+relaunched lab841a85411d42-worker harness=claude from=claude model=sonnet effort=low backend=tmux endpoint=firstmate:fm-lab841a85411d42-worker worktree=/tmp/fmlab.park/treehouse/.treehouse/notes-30ebad/1/notes
+19:14:09Z after relaunch: park=absent agent=alive
+ ❯ No, exit
+   Yes, add it
+ enter to confirm · esc to exit
+error: task lab841a85411d42-worker's composer state is 'unknown', not proven empty; refusing to type the /exit exit command because it could concatenate onto existing text. Clear the composer, then retry 'exit'
+19:14:18Z after exit: park=absent
+19:14:18Z == S2b direct fm-spawn.sh --relaunch
+spawned lab841a85411d42-worker harness=claude kind=ship mode=local-only yolo=on window=firstmate:fm-lab841a85411d42-worker worktree=/tmp/fmlab.park/treehouse/.treehouse/notes-30ebad/1/notes
+19:14:22Z after fm-spawn --relaunch: park=absent agent=alive
+error: task lab841a85411d42-worker's composer visibly holds pending text; refusing to type the /exit exit command because it would concatenate onto that text. Clear or submit the pending text, then retry 'exit'
+19:14:30Z after exit: park=absent
+19:14:30Z == S3 fm-teardown removes the record
+
+🌳 Worktree returned to pool.
+teardown lab841a85411d42-worker complete (window firstmate:fm-lab841a85411d42-worker, worktree /tmp/fmlab.park/treehouse/.treehouse/notes-30ebad/1/notes)
+Backlog: lab841a85411d42-worker is closed in /tmp/fmlab.park/home/data/backlog.md. Run bin/fm-tasks-axi.sh ready for dependency-cleared candidates, check date gates, and dispatch only work whose blockers are gone and date is due.
+19:14:35Z after teardown: park=absent
+19:14:35Z DONE
