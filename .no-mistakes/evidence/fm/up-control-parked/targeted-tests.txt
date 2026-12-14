@@ -1,0 +1,28 @@
+== test_exit_records_a_park_for_the_watcher
+ok - fm-control exit: a stubborn agent reports delivered input and an unconfirmed exit
+ok - fm-control interrupt: grok reports delivery without claiming cancellation
+ok - fm-control interrupt: grok's idle footer does not confirm cancellation
+ok - fm-control: a lifecycle command to a secondmate is unmarked and opens no reply expectation
+ok - fm-control's arrival leaves fm-send's from-firstmate marking untouched
+rc=0
+== test_relaunch_drops_the_park_record
+ok - tmux: a dead server on this socket refuses both verbs rather than proving absence
+ok - reclaim: an unclassifiable endpoint is still refused, so two agents cannot share one
+ok - fm-control relaunch and shared submit: the Codex picker and hook browser both stop before any input
+not ok - Herdr Pi relaunch should complete (pi registration)
+error: pi executable not found on PATH; install it or select a different verified harness: expected exit 0, got 1
+rc=1
+== test_direct_spawn_relaunch_drops_the_park_record
+ok - tmux: a dead server on this socket refuses both verbs rather than proving absence
+ok - reclaim: an unclassifiable endpoint is still refused, so two agents cannot share one
+ok - fm-control relaunch and shared submit: the Codex picker and hook browser both stop before any input
+not ok - Herdr Pi relaunch should complete (pi registration)
+error: pi executable not found on PATH; install it or select a different verified harness: expected exit 0, got 1
+rc=1
+== test_control_parked_worker_churn_stays_quiet
+ok - a worker parked by fm-control exit stays quiet through display churn and rechecks once per cadence
+rc=0
+ok - fm-control relaunch: the replacement agent is not left parked
+ok - fm-spawn --relaunch: the replacement agent is not left parked
+== regression check with fm-spawn drop reverted
+not ok - a worker relaunched directly through fm-spawn must not stay parked

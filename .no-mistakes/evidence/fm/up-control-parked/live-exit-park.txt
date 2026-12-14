@@ -1,0 +1,11 @@
+$ bin/fm-control.sh park1 exit   (lab home, real Claude worker)
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.9zA8rj
+stopped park1 harness=claude backend=tmux endpoint=primary:fm-park1 worktree=/home/samirmohammed/.treehouse/demo-6fc2e7/1/demo
+EXIT_RC=0
+-rw------- 1 samirmohammed samirmohammed 37 Dec 14 10:34 /tmp/fm-lab.9zA8rj/state/park1.control-parked
+parked_at=1797258851 outcome=stopped
+--- worker pane after exit:
+samirmohammed@ESD-SysEngSML:~/.treehouse/demo-6fc2e7/1/demo$ . '/tmp/fm-park1+67c310089b45fc6c480fd648d804b3c2c99e5701c680dac95aac78e30f2095a9/launch.s1797258662.29805.13229.sh'
+Resume this session with:
+claude --resume ed6c1560-0558-4c34-a380-31d301c76ea1
+samirmohammed@ESD-SysEngSML:~/.treehouse/demo-6fc2e7/1/demo$

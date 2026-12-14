@@ -1,0 +1,28 @@
+### Run A: park record present (after real fm-control exit), real fm-watch.sh, worker pane churned every 8s for 100s
+parked_at=1797258851 outcome=stopped
+wake-queue entries: 0
+watcher still running at end: yes
+triage log:
+[2026-12-14T10:34:56-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:35:03-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:35:13-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:35:21-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:35:28-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:35:36-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:35:44-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:36:01-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:36:08-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:36:16-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:36:38-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+
+### Run B (control): same stopped worker, park record removed, same watcher and churn
+first sighting -> wake: stale: primary:fm-park1 (watcher exited at once)
+after ack, next churn ->
+1797259035	6	stale	primary:fm-park1	stale: primary:fm-park1
+
+### Run C: park record restored but backdated 20000s (a forgotten park past the long cadence)
+1797259051	7	stale	primary:fm-park1	stale: primary:fm-park1 (parked 20006s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+after ack, 80s more churn -> wake-queue entries: 0
+[2026-12-14T10:38:38-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:38:46-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1
+[2026-12-14T10:38:54-0400] absorbed stale (parked by fm-control exit, agent stopped): primary:fm-park1

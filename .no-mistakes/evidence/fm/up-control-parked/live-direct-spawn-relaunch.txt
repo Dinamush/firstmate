@@ -1,0 +1,12 @@
+$ bin/fm-control.sh park1 exit
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.9zA8rj
+stopped park1 harness=claude backend=tmux endpoint=primary:fm-park1 worktree=/home/samirmohammed/.treehouse/demo-6fc2e7/1/demo
+EXIT_RC=0
+$ cat state/park1.control-parked   (before relaunch)
+parked_at=1797259236 outcome=stopped
+$ bin/fm-spawn.sh park1 --relaunch
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.9zA8rj
+spawned park1 harness=claude kind=scout window=primary:fm-park1 worktree=/home/samirmohammed/.treehouse/demo-6fc2e7/1/demo
+RL_RC=0
+$ ls state/park1.control-parked   (after relaunch)
+ls: cannot access '/tmp/fm-lab.9zA8rj/state/park1.control-parked': No such file or directory

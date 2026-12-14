@@ -1,0 +1,19 @@
+$ bin/fm-control.sh park1 exit
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.9zA8rj
+stopped park1 harness=claude backend=tmux endpoint=primary:fm-park1 worktree=/home/samirmohammed/.treehouse/demo-6fc2e7/1/demo
+EXIT_RC=0
+$ cat state/park1.control-parked   (before teardown)
+parked_at=1797259319 outcome=stopped
+$ bin/fm-teardown.sh park1
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.9zA8rj
+teardown: reaping leaked worktree process(es) for park1: 34859
+teardown: force-killing leaked worktree process(es) for park1: 34859
+A new version of treehouse is available: v2.3.0 → v3.1.8
+Run "treehouse update" to update
+
+🌳 Worktree returned to pool.
+teardown park1 complete (window primary:fm-park1, worktree /home/samirmohammed/.treehouse/demo-6fc2e7/1/demo)
+Backlog: park1 just finished (this home keeps no markdown backlog at /tmp/fm-lab.9zA8rj/data/backlog.md). Update /tmp/fm-lab.9zA8rj/data/backlog.md - move park1 to Done, keep Done to the 10 most recent, then re-scan Queued and dispatch only work whose blockers are gone and date is due.
+TD_RC=0
+$ ls state/park1.control-parked   (after teardown)
+ls: cannot access '/tmp/fm-lab.9zA8rj/state/park1.control-parked': No such file or directory
