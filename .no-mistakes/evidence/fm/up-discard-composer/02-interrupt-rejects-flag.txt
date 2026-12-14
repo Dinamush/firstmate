@@ -1,0 +1,6 @@
+$ fm-control.sh ld1 interrupt --discard-composer
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.aMOnJ9
+error: --discard-composer applies to 'exit' and 'relaunch' only
+exit code: 1
+pane_current_command: claude
+❯ half-typed reply when the usage limit hit

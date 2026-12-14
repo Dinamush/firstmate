@@ -1,0 +1,8 @@
+# Live lab: task record ld1 relabelled harness=opencode over a real Claude pane whose composer holds "leftover doorbell text"
+$ fm-control.sh ld1 exit --discard-composer
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.aMOnJ9
+error: task ld1's composer holds pending text, but no composer clear is verified for opencode; refusing to discard it blind. Clear it by hand, then retry 'exit'
+exit code: 1
+$ tmux capture-pane (after)
+❯ leftover doorbell text
+pane_current_command: claude

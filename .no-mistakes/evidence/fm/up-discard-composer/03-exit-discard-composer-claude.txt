@@ -1,0 +1,17 @@
+$ tmux capture-pane (before)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ half-typed reply when the usage limit hit and then the session died mid-sentence while it was explaining the long plan for the migration of the watcher,
+  which spans several wrapped rows in the composer so one clear press is not enough to empty it
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+
+$ fm-control.sh ld1 exit --discard-composer
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.aMOnJ9
+fm-control: discarding ld1's pending composer text: half-typed reply when the usage limit hit and then the session died mid-sentence while it was explaining the long plan for the migration of the watcher, which spans several wrapped rows in the composer so one clear press is not enough to empty it
+stopped ld1 harness=claude backend=tmux endpoint=fmlab:fm-ld1 worktree=/home/samirmohammed/.no-mistakes/worktrees/f43856e1b00a/01M9TDP4WK21SBKH3RQC215NEB
+exit code: 0
+
+pane_current_command: bash
+$ tmux capture-pane (after)
+bash-5.2$ env -u NO_MISTAKES_GATE claude
+bash-5.2$

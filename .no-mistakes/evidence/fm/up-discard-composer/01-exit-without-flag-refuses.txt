@@ -1,0 +1,19 @@
+$ tmux capture-pane (before)
+                                                          tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tracking
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ half-typed reply when the usage limit hit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+
+$ fm-control.sh ld1 exit
+fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fm-lab.aMOnJ9
+error: task ld1's composer visibly holds pending text; refusing to type the /exit exit command because it would concatenate onto that text. Clear or submit the pending text, or pass --discard-composer to delete it, then retry 'exit'
+exit code: 1
+
+$ tmux capture-pane (after)
+                                                          tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tracking
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ half-typed reply when the usage limit hit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)
+pane_current_command: claude
