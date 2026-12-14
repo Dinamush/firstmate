@@ -1,0 +1,21 @@
+=== primary:fm-sm1
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm1$ export GOTMPDIR=/tmp/fm-sm1/gotmp
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm1$ export COMPACT_ADVISER_DISABLE=1
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm1$ export FM_HOME='<SMHOMES>/sm1'
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm1$ . '/tmp/fm-sm1+37f76b740968d12678087beae66c1beb5aadf8ab99e3b7edfcac35f6683b3695/launch.s1797260540.98757.757.sh'
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Adding a new directory:
+=== primary:fm-sm2
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm2$ export GOTMPDIR=/tmp/fm-sm2/gotmp
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm2$ export COMPACT_ADVISER_DISABLE=1
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm2$ export FM_HOME='<SMHOMES>/sm2'
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm2$ . '/tmp/fm-sm2+37f76b740968d12678087beae66c1beb5aadf8ab99e3b7edfcac35f6683b3695/launch.s1797260542.4247.14565.sh'
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Adding a new directory:
+=== primary:fm-sm3
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm3$ export GOTMPDIR=/tmp/fm-sm3/gotmp
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm3$ export COMPACT_ADVISER_DISABLE=1
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm3$ export FM_HOME='<SMHOMES>/sm3'
+samirmohammed@ESD-SysEngSML:<SMHOMES>/sm3$ . '/tmp/fm-sm3+37f76b740968d12678087beae66c1beb5aadf8ab99e3b7edfcac35f6683b3695/launch.s1797260544.8977.6670.sh'
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Adding a new directory:

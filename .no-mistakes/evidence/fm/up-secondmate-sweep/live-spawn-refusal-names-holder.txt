@@ -1,0 +1,15 @@
+### holder role='task-spawn' recorded pid=92836 subshell=$!=92836
+$ FM_HOME=<LAB> bin/fm-spawn.sh newtask <LAB>/projects/alpha --scout
+error: this home's task set is locked by another spawn (pid 92836); refusing to create task newtask rather than racing it
+exit=1; newtask.meta exists: no
+
+### holder role='forced-teardown' recorded pid=94378 subshell=$!=94378
+$ FM_HOME=<LAB> bin/fm-spawn.sh newtask <LAB>/projects/alpha --scout
+error: this home's task set is locked by a forced teardown (pid 94378); refusing to create task newtask rather than racing it
+exit=1; newtask.meta exists: no
+
+### holder role='<none>' recorded pid=96209 subshell=$!=96209
+$ FM_HOME=<LAB> bin/fm-spawn.sh newtask <LAB>/projects/alpha --scout
+error: this home's task set is locked by another operation (pid 96209) that has not recorded its role; refusing to create task newtask rather than racing it
+exit=1; newtask.meta exists: no
+

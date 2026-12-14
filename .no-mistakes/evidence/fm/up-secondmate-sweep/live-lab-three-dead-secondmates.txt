@@ -1,0 +1,52 @@
+$ cat state/.startup-network.status
+state=done
+pid=97184
+started=1797260539
+finished=1797260546
+rc=0
+locked=1
+phases=probe,sweeps
+budget=480
+generation=1797260539.96697.31364
+lock_pid=31364
+report_published=1
+
+$ cat state/.secondmate-relaunch-sm1
+1797260540	attempt
+1797260541	relaunched
+$ cat state/.secondmate-relaunch-sm2
+1797260542	attempt
+1797260543	relaunched
+$ cat state/.secondmate-relaunch-sm3
+1797260544	attempt
+1797260545	relaunched
+
+$ tmux list-windows (lab socket)
+primary:claude cmd=claude
+primary:fm-sm1 cmd=claude
+primary:fm-sm2 cmd=claude
+primary:fm-sm3 cmd=claude
+
+$ fm-startup-network.sh report
+completed off the startup path in 7s: GitHub authentication, dead-secondmate relaunch, secondmate convergence, pending handoff delivery, project clone refresh with its drift reporting, and inactive terminal-outcome reconciliation.
+BOOTSTRAP_INFO: secondmate sm1 relaunched after recorded endpoint confidently missing (backend=tmux)
+BOOTSTRAP_INFO: secondmate sm2 relaunched after recorded endpoint confidently missing (backend=tmux)
+BOOTSTRAP_INFO: secondmate sm3 relaunched after recorded endpoint confidently missing (backend=tmux)
+SECONDMATE_SYNC: secondmate sm1: skipped: primary default-branch commit cannot be resolved
+SECONDMATE_SYNC: secondmate sm2: skipped: primary default-branch commit cannot be resolved
+SECONDMATE_SYNC: secondmate sm3: skipped: primary default-branch commit cannot be resolved
+These ran AFTER the sections above were composed, so re-read any record a line here names.
+TIMINGS - where the deferred network checks spent their time (ms):
+  phase       gh-auth                                    start=+373     elapsed=414
+  secondmate  liveness sm2                               start=+802     elapsed=56
+  secondmate  liveness sm1                               start=+800     elapsed=59
+  secondmate  liveness sm3                               start=+805     elapsed=55
+  phase       fleet-sync                                 start=+793     elapsed=1009
+  secondmate  relaunch sm1                               start=+876     elapsed=1988
+  secondmate  relaunch sm2                               start=+2871    elapsed=1964
+  secondmate  relaunch sm3                               start=+4840    elapsed=2057
+  phase       secondmate-liveness                        start=+794     elapsed=6107
+  phase       secondmate-sync                            start=+6906    elapsed=22
+  phase       handoff-delivery                           start=+6934    elapsed=0
+  stage       network-checks probe_sweeps                start=+63      elapsed=6911
+  slowest: stage network-checks probe_sweeps 6911ms, phase secondmate-liveness 6107ms, secondmate relaunch sm3 2057ms

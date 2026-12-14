@@ -1,0 +1,6 @@
+$ FM_HOME=<LAB> bin/fm-startup-network.sh start --locked 0; wait 120; cat state/.startup-network.status
+state=done
+locked=0
+phases=probe
+budget=120
+registered secondmates: 3
