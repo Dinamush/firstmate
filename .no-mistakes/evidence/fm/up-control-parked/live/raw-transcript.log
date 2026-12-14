@@ -1,0 +1,5 @@
+18:37:13Z lab tree: e36b9632 (the change under test)
+18:37:13Z private tmux server up (lab-private socket, never the default server)
+18:37:13Z registered Claude trust for the lab home (bin/fm-claude-trust.sh --lab-home)
+18:37:13Z spawning real Claude worker lab2ec7b9f922b9-worker through bin/fm-spawn.sh
+18:37:18Z worker window firstmate:fm-lab2ec7b9f922b9-worker

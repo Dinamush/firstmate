@@ -1,0 +1,21 @@
+== test_control_park_bound_is_off_without_the_switch
+ok - without config/control-park-stale-bound a parked worker alarms on every new hash as before
+exit=0
+== test_control_parked_worker_churn_stays_quiet
+ok - a worker parked by fm-control exit stays quiet through display churn and rechecks once per cadence
+exit=0
+== test_control_parked_quiet_pane_still_rechecks
+ok - a parked worker whose pane never redraws still rechecks on the park cadence
+exit=0
+== test_control_parked_churn_stays_quiet_in_away_mode
+ok - a worker parked by fm-control exit stays quiet through churn while .afk exists
+exit=0
+== test_control_parked_quiet_pane_rechecks_in_away_mode
+ok - a park absorbed in away mode on a pane that never redraws still rechecks on the park cadence
+exit=0
+== test_control_parked_quiet_pane_rechecks_after_away_mode
+ok - a park absorbed in away mode still rechecks on an unchanged pane after .afk is removed
+exit=0
+== test_control_parked_unreadable_endpoint_never_escalates_in_away_mode
+ok - an unchanged parked pane whose endpoint reads unreadable never escalates while .afk exists
+exit=0

@@ -1,0 +1,5 @@
+== fm-control exit
+ok - fm-control exit: a stop leaves the park record the watcher reads as deliberate
+== relaunch
+ok - fm-control relaunch: the replacement agent is not left parked
+ok - fm-spawn --relaunch: the replacement agent is not left parked

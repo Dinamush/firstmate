@@ -1,0 +1,3 @@
+before teardown: task-x1.control-parked
+teardown rc=0
+ok - fm-teardown removed state/task-x1.control-parked

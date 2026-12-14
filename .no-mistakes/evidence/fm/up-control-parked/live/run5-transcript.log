@@ -1,0 +1,58 @@
+18:32:41Z lab tree: e36b9632 (the change under test)
+18:32:41Z private tmux server up (lab-private socket, never the default server)
+18:32:41Z registered Claude trust for the lab home (bin/fm-claude-trust.sh --lab-home)
+18:32:41Z spawning real Claude worker lab3d48b19474cb-worker through bin/fm-spawn.sh
+18:32:48Z worker window firstmate:fm-lab3d48b19474cb-worker
+18:32:58Z worker status: paused [at=1797273177]: waiting for gate file /tmp/fmlab.8ErhZo/home/data/lab3d48b19474cb-worker/gate and a resume message
+18:33:16Z worker status: done [at=1797273196]: ready in branch fm/lab3d48b19474cb-worker
+18:33:16Z agent state before exit: alive
+18:33:16Z == S1: fm-control exit on the live worker
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.8ErhZo/home
+  fm-control: stopped lab3d48b19474cb-worker harness=claude backend=tmux endpoint=firstmate:fm-lab3d48b19474cb-worker worktree=/tmp/fmlab.8ErhZo/treehouse/.treehouse/notes-6c6d59/1/notes
+18:33:20Z PASS: state/<id>.control-parked written: parked_at=1797273199 outcome=stopped; agent state now dead
+18:33:21Z == S6: switch OFF (config/control-park-stale-bound absent)
+18:33:23Z   queued: signal lab3d48b19474cb-worker.status signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended|signal lab3d48b19474cb-worker.turn-ended signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended|signal lab3d48b19474cb-worker.status signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended|signal lab3d48b19474cb-worker.turn-ended signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended
+18:33:28Z   queued: stale firstmate:fm-lab3d48b19474cb-worker stale: firstmate:fm-lab3d48b19474cb-worker
+18:33:42Z FAIL: switch off, new hash 1: stale wakes=0 
+18:33:47Z PASS: switch off, new hash 2: one plain stale wake: stale: firstmate:fm-lab3d48b19474cb-worker
+18:33:47Z   queued: stale firstmate:fm-lab3d48b19474cb-worker stale: firstmate:fm-lab3d48b19474cb-worker
+18:33:53Z PASS: switch off with .afk: new hash handed off as before, plain wording: stale: firstmate:fm-lab3d48b19474cb-worker
+18:33:53Z   queued: stale firstmate:fm-lab3d48b19474cb-worker stale: firstmate:fm-lab3d48b19474cb-worker
+18:33:54Z == S4: switch ON (config/control-park-stale-bound present)
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.8ErhZo/home
+  fm-control: already-stopped lab3d48b19474cb-worker harness=claude backend=tmux endpoint=firstmate:fm-lab3d48b19474cb-worker worktree=/tmp/fmlab.8ErhZo/treehouse/.treehouse/notes-6c6d59/1/notes
+18:34:08Z FAIL: switch on churn: alive=0 stale=0 
+18:34:13Z PASS: park backdated past the cadence: exactly one recheck with park wording: stale: firstmate:fm-lab3d48b19474cb-worker (parked 7205s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+18:34:13Z   queued: stale firstmate:fm-lab3d48b19474cb-worker stale: firstmate:fm-lab3d48b19474cb-worker (parked 7205s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+18:34:33Z PASS: after the recheck, further churn inside the cadence stays quiet
+18:34:33Z == S2: fm-control relaunch and direct fm-spawn --relaunch
+18:34:42Z PASS: fm-control relaunch rc=0 dropped the park record; agent state alive
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.8ErhZo/home
+  fm-control: stopped lab3d48b19474cb-worker harness=claude backend=tmux endpoint=firstmate:fm-lab3d48b19474cb-worker worktree=/tmp/fmlab.8ErhZo/treehouse/.treehouse/notes-6c6d59/1/notes
+18:35:07Z PASS: re-parked: parked_at=1797273306 outcome=stopped; agent state dead
+18:35:15Z PASS: direct fm-spawn --relaunch rc=0 dropped the park record; agent state alive
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.8ErhZo/home
+  fm-control: stopped lab3d48b19474cb-worker harness=claude backend=tmux endpoint=firstmate:fm-lab3d48b19474cb-worker worktree=/tmp/fmlab.8ErhZo/treehouse/.treehouse/notes-6c6d59/1/notes
+18:35:39Z PASS: re-parked for away mode: agent state dead
+18:35:43Z   queued: signal lab3d48b19474cb-worker.status signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended|signal lab3d48b19474cb-worker.turn-ended signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended|signal lab3d48b19474cb-worker.status signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended|signal lab3d48b19474cb-worker.turn-ended signal: /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.status /tmp/fmlab.8ErhZo/home/state/lab3d48b19474cb-worker.turn-ended
+18:35:55Z == S5: away mode (.afk) with the switch on
+18:35:57Z FAIL: away churn: alive=0 stale=0
+18:35:57Z   non-dead endpoint on an unchanged pane: swap the foreground to a live non-agent process with identical pane bytes
+18:35:59Z   pane hash f9f2287129da -> f9f2287129da, foreground sleep, agent state ambiguous
+18:36:23Z PASS: away mode, unchanged parked pane reading 'ambiguous' past FM_STALE_ESCALATE_SECS=1: 8 polls, no wake of any kind (no wedge escalation)
+18:36:25Z   agent state back to dead
+18:36:32Z PASS: away mode: the restored shell's new hash absorbed (park still young)
+18:36:33Z PASS: away mode, unchanged pane: the forgotten park rechecked once with park wording: stale: firstmate:fm-lab3d48b19474cb-worker (parked 7201s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+18:36:33Z   queued: stale firstmate:fm-lab3d48b19474cb-worker stale: firstmate:fm-lab3d48b19474cb-worker (parked 7201s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+18:36:37Z PASS: .afk removed, pane still unchanged, cadence elapsed: the reminder fired again: stale: firstmate:fm-lab3d48b19474cb-worker (parked 7204s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+18:36:37Z   queued: stale firstmate:fm-lab3d48b19474cb-worker stale: firstmate:fm-lab3d48b19474cb-worker (parked 7204s ago by fm-control exit, agent dead - rechecked on a long cadence not a wedge; relaunch it, or clean it up once its work has landed)
+18:36:38Z == S3: fm-teardown
+18:36:40Z   teardown without --force refused (rc=1): be8e3c7 Add count_notes Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force. 
+18:36:40Z   lab-only worker; discarding its local commit with --force
+18:36:47Z PASS: fm-teardown rc=0 removed state/<id>.control-parked
+18:36:47Z RESULT: 3 failure(s)
+18:36:47Z teardown: bin/fm-live-lab.sh down
+stopped: lab tmux server and lab processes
+removed: 3 Claude project entries under /tmp/fmlab.8ErhZo
+removed: /tmp/fmlab.8ErhZo
+18:36:47Z lab root removed

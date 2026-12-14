@@ -1,0 +1,54 @@
+18:24:58Z lab tree: e36b9632 (the change under test)
+18:24:58Z private tmux server up (lab-private socket, never the default server)
+18:24:59Z registered Claude trust for the lab home (bin/fm-claude-trust.sh --lab-home)
+18:24:59Z spawning real Claude worker lab70d4270a843d-worker through bin/fm-spawn.sh
+18:25:04Z worker window firstmate:fm-lab70d4270a843d-worker
+18:25:14Z worker status: paused [at=1797272710]: waiting for gate file /tmp/fmlab.5qsRRU/home/data/lab70d4270a843d-worker/gate and a resume message
+18:25:33Z worker status: done [at=1797272731]: ready in branch fm/lab70d4270a843d-worker
+18:25:33Z agent state before exit: alive
+18:25:33Z == S1: fm-control exit on the live worker
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.5qsRRU/home
+  fm-control: stopped lab70d4270a843d-worker harness=claude backend=tmux endpoint=firstmate:fm-lab70d4270a843d-worker worktree=/tmp/fmlab.5qsRRU/treehouse/.treehouse/notes-c6b58f/1/notes
+18:25:39Z PASS: state/<id>.control-parked written: parked_at=1797272738 outcome=stopped; agent state now dead
+18:25:40Z == S6: switch OFF (config/control-park-stale-bound absent)
+18:25:43Z   queued: signal lab70d4270a843d-worker.status signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended|signal lab70d4270a843d-worker.turn-ended signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended|signal lab70d4270a843d-worker.status signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended|signal lab70d4270a843d-worker.turn-ended signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended
+18:25:52Z   queued: stale firstmate:fm-lab70d4270a843d-worker stale: firstmate:fm-lab70d4270a843d-worker
+18:26:07Z FAIL: switch off, new hash 1: stale wakes=0 
+18:26:09Z FAIL: switch off, new hash 2: stale wakes=0 
+18:26:10Z FAIL: switch off with .afk: stale wakes=0
+18:26:10Z == S4: switch ON (config/control-park-stale-bound present)
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.5qsRRU/home
+  fm-control: already-stopped lab70d4270a843d-worker harness=claude backend=tmux endpoint=firstmate:fm-lab70d4270a843d-worker worktree=/tmp/fmlab.5qsRRU/treehouse/.treehouse/notes-c6b58f/1/notes
+18:26:14Z FAIL: switch on churn: alive=0 stale=0 
+18:26:15Z FAIL: backdated park: stale=0 
+18:26:16Z FAIL: post-recheck churn: alive=0 stale=0
+18:26:16Z == S2: fm-control relaunch and direct fm-spawn --relaunch
+18:26:26Z PASS: fm-control relaunch rc=0 dropped the park record; agent state alive
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.5qsRRU/home
+  fm-control: stopped lab70d4270a843d-worker harness=claude backend=tmux endpoint=firstmate:fm-lab70d4270a843d-worker worktree=/tmp/fmlab.5qsRRU/treehouse/.treehouse/notes-c6b58f/1/notes
+18:26:50Z PASS: re-parked: parked_at=1797272810 outcome=stopped; agent state dead
+18:26:59Z PASS: direct fm-spawn --relaunch rc=0 dropped the park record; agent state alive
+  fm-control: fm-gate-refuse: gate agent lifecycle permitted only against lab home /tmp/fmlab.5qsRRU/home
+  fm-control: stopped lab70d4270a843d-worker harness=claude backend=tmux endpoint=firstmate:fm-lab70d4270a843d-worker worktree=/tmp/fmlab.5qsRRU/treehouse/.treehouse/notes-c6b58f/1/notes
+18:27:23Z PASS: re-parked for away mode: agent state dead
+18:27:25Z   queued: signal lab70d4270a843d-worker.status signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status|signal lab70d4270a843d-worker.status signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status
+18:27:29Z   queued: signal lab70d4270a843d-worker.status signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended|signal lab70d4270a843d-worker.turn-ended signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended|signal lab70d4270a843d-worker.status signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended|signal lab70d4270a843d-worker.turn-ended signal: /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.status /tmp/fmlab.5qsRRU/home/state/lab70d4270a843d-worker.turn-ended
+18:27:40Z == S5: away mode (.afk) with the switch on
+18:27:41Z FAIL: away churn: alive=0 stale=0
+18:27:41Z   non-dead endpoint on an unchanged pane: swap the foreground to a live non-agent process with identical pane bytes
+18:27:43Z   pane hash f9f2287129da -> f9f2287129da, foreground sleep, agent state ambiguous
+18:27:43Z FAIL: away non-dead endpoint: hash_same=y state=ambiguous alive=0 rows=0
+18:27:45Z   agent state back to dead
+18:27:46Z PASS: away mode: the restored shell's new hash absorbed (park still young)
+18:27:46Z FAIL: away unchanged recheck: stale=0 
+18:27:46Z FAIL: after .afk removal: stale=0 
+18:27:46Z == S3: fm-teardown
+18:27:48Z   teardown without --force refused (rc=1): fb70cac Add count_notes Merge the branch into local main first (bin/fm-merge-local.sh after the captain approves), or push to a fork/remote, or get the captain's explicit OK to discard, then --force. 
+18:27:48Z   lab-only worker; discarding its local commit with --force
+18:27:55Z PASS: fm-teardown rc=0 removed state/<id>.control-parked
+18:27:55Z RESULT: 10 failure(s)
+18:27:55Z teardown: bin/fm-live-lab.sh down
+stopped: lab tmux server and lab processes
+removed: 3 Claude project entries under /tmp/fmlab.5qsRRU
+removed: /tmp/fmlab.5qsRRU
+18:27:56Z lab root removed
