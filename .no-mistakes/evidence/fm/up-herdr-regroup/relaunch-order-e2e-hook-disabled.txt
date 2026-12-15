@@ -1,0 +1,6 @@
+ok - real Herdr lab: each secondmate's projected worker starts directly beneath it
+not ok - re-created alpha workspace did not return above its worker: firstmate
+└ a1 · p:YdkK2eZtJ_ULSCfUm6j_XQ
+2ndmate-bravo
+└ b1 · p:QaTXJsMsAqya_w3Oujs3mw
+2ndmate-alpha

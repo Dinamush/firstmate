@@ -1,0 +1,4 @@
+ok - real Herdr lab: each secondmate's projected worker starts directly beneath it
+ok - real Herdr lab: a re-created secondmate workspace returns above its own worker with focus unchanged
+ok - real Herdr lab: consecutive secondmate relaunches keep every worker under its own secondmate and keep worker labels
+ok - real Herdr lab: a worker spawned after the relaunch appends to its secondmate's restored block

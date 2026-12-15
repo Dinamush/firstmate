@@ -1,0 +1,21 @@
+ok - real Herdr lab: each secondmate's projected worker starts directly beneath it
+--- alpha relaunch stderr/stdout (lock held) ---
+warning: secondmate alpha sync skipped before launch: primary default-branch commit cannot be resolved
+warning: herdr presentation lock unavailable; re-created secondmate workspace stays at the end of the list, away from its workers
+--- order after lock-held relaunch ---
+firstmate
+└ a1 · p:1aS17RpxCwVMCzh6yAx63Q
+2ndmate-bravo
+└ b1 · p:Ds5D1eHrou1LiT5YNZSDJw
+2ndmate-alpha
+ok - adversarial: lock held elsewhere -> spawn succeeds, warns, leaves Herdr order unchanged
+--- bravo relaunch warnings (mover fails) ---
+warning: secondmate bravo sync skipped before launch: primary default-branch commit cannot be resolved
+warning: herdr move of re-created workspace '2ndmate-bravo' failed or returned an unverifiable order
+--- order after failing-mover relaunch ---
+firstmate
+└ a1 · p:1aS17RpxCwVMCzh6yAx63Q
+└ b1 · p:Ds5D1eHrou1LiT5YNZSDJw
+2ndmate-alpha
+2ndmate-bravo
+ok - adversarial: failing workspace.move -> spawn succeeds, warns, leaves Herdr order unchanged
